@@ -2,6 +2,7 @@ package com.back.domain.post.post.entity;
 
 import com.back.domain.global.jpa.entity.BaseEntity;
 import com.back.domain.post.postComment.entity.PostComment;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 import lombok.Getter;
@@ -30,6 +31,7 @@ public class Post extends BaseEntity {
      * orphanRemoval = true: 컬렉션에서 자식을 제거하거나 child.post=null 하면 해당 자식 DELETE
      */
     @OneToMany(mappedBy = "post", fetch = LAZY, cascade = {PERSIST, REMOVE}, orphanRemoval = true)
+    @JsonIgnore // 순환 참조 방지 위해 JSON 직렬화 시 제외 (API 응답용 DTO에서는 보통 제거)
     private List<PostComment> comments = new ArrayList<>();
 
     public Post(String title, String content) {
