@@ -30,7 +30,6 @@ public class Post extends BaseEntity {
      * orphanRemoval = true: 컬렉션에서 자식을 제거하거나 child.post=null 하면 해당 자식 DELETE
      */
     @OneToMany(mappedBy = "post", fetch = LAZY, cascade = {PERSIST, REMOVE}, orphanRemoval = true)
-
     private List<PostComment> comments = new ArrayList<>();
 
     public Post(String title, String content) {
