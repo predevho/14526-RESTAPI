@@ -2,14 +2,13 @@ package com.back.domain.post.post.controller;
 
 import com.back.domain.global.rsData.RsData;
 import com.back.domain.post.post.dto.PostDto;
+import com.back.domain.post.post.dto.PostWriteReqBody;
 import com.back.domain.post.post.entity.Post;
 import com.back.domain.post.post.service.PostService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -40,12 +39,24 @@ public class ApiV1PostController {
     }
 
     @Transactional
-    @GetMapping("/{id}/delete")
+    @DeleteMapping("/{id}")
     public RsData<Void> delete(@PathVariable Long id) {
         Post post = postService.getPost(id);
 
         postService.delete(post);
 
         return new RsData<>("200-1", "%d번 게시글이 삭제되었습니다.".formatted(id));
+    }
+
+
+    @Transactional
+    @PostMapping
+    public RsData<PostDto> write(@Valid @RequestBody PostWriteReqBody form) {
+        Post post = postService.create(form.title(), form.content());
+        return new RsData<>(
+                "200-1",
+                "%d번 게시글이 생성되었습니다.".formatted(post.getId()),
+                new PostDto(post)
+        );
     }
 }
