@@ -6,8 +6,8 @@ import java.time.LocalDateTime;
 
 public record PostDto (
          long id,
-         LocalDateTime createdDate,
-         LocalDateTime modifiedDate,
+         LocalDateTime createDate,
+         LocalDateTime modifyDate,
          String title,
          String content
 ) {
