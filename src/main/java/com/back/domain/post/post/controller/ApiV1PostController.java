@@ -2,6 +2,7 @@ package com.back.domain.post.post.controller;
 
 import com.back.domain.global.rsData.RsData;
 import com.back.domain.post.post.dto.PostDto;
+import com.back.domain.post.post.dto.PostModifyReqBody;
 import com.back.domain.post.post.dto.PostWriteReqBody;
 import com.back.domain.post.post.dto.PostWriteResBody;
 import com.back.domain.post.post.entity.Post;
@@ -58,5 +59,18 @@ public class ApiV1PostController {
                 "201-1",
                 "%d번 게시글이 생성되었습니다.".formatted(post.getId()),
                 new PostWriteResBody(postService.count(), new PostDto(post)));
+    }
+
+    @Transactional
+    @PutMapping("/{id}")
+    public RsData<Void> modify(
+            @PathVariable Long id,
+            @Valid @RequestBody PostModifyReqBody reqBody
+            ) {
+        Post post = postService.getPost(id);
+
+        postService.update(post, reqBody.title(), reqBody.content());
+
+        return new RsData<>("200-2", "%d번 게시글이 수정되었습니다.".formatted(id));
     }
 }
