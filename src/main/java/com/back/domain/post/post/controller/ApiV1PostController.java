@@ -3,6 +3,7 @@ package com.back.domain.post.post.controller;
 import com.back.domain.global.rsData.RsData;
 import com.back.domain.post.post.dto.PostDto;
 import com.back.domain.post.post.dto.PostWriteReqBody;
+import com.back.domain.post.post.dto.PostWriteResBody;
 import com.back.domain.post.post.entity.Post;
 import com.back.domain.post.post.service.PostService;
 import jakarta.validation.Valid;
@@ -51,12 +52,11 @@ public class ApiV1PostController {
 
     @Transactional
     @PostMapping
-    public RsData<PostDto> write(@Valid @RequestBody PostWriteReqBody form) {
-        Post post = postService.create(form.title(), form.content());
+    public RsData<PostWriteResBody> write(@Valid @RequestBody PostWriteReqBody reqBody) {
+        Post post = postService.create(reqBody.title(), reqBody.content());
         return new RsData<>(
-                "200-1",
+                "201-1",
                 "%d번 게시글이 생성되었습니다.".formatted(post.getId()),
-                new PostDto(post)
-        );
+                new PostWriteResBody(postService.count(), new PostDto(post)));
     }
 }
