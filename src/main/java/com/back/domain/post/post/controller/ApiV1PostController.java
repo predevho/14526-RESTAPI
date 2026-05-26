@@ -34,42 +34,46 @@ public class ApiV1PostController {
     @Transactional(readOnly = true)
     @GetMapping("/{id}")
     public PostDto getItem(@PathVariable Long id) {
-        Post item = postService.getPost(id);
+        Post item = postService.findById(id);
 
         return new PostDto(item);
     }
 
     @Transactional
     @DeleteMapping("/{id}")
-    public RsData<Void> delete(@PathVariable Long id) {
-        Post post = postService.getPost(id);
+    public RsData<PostDto> delete(@PathVariable Long id) {
+        Post post = postService.findById(id);
 
         postService.delete(post);
 
-        return new RsData<>("200-1", "%d번 게시글이 삭제되었습니다.".formatted(id));
+        return new RsData<>("200-1", "%d번 게시글이 삭제되었습니다.".formatted(id), new PostDto(post));
     }
 
-
-    @Transactional
     @PostMapping
+    @Transactional
     public RsData<PostDto> write(@Valid @RequestBody PostWriteReqBody reqBody) {
         Post post = postService.create(reqBody.title(), reqBody.content());
+
+
         return new RsData<>(
                 "201-1",
                 "%d번 게시글이 생성되었습니다.".formatted(post.getId()),
-                new PostDto(post));
+                new PostDto(post)
+        );
     }
 
-    @Transactional
     @PutMapping("/{id}")
+    @Transactional
     public RsData<Void> modify(
-            @PathVariable Long id,
+            @PathVariable long id,
             @Valid @RequestBody PostModifyReqBody reqBody
     ) {
-        Post post = postService.getPost(id);
-
+        Post post = postService.findById(id);
         postService.update(post, reqBody.title(), reqBody.content());
 
-        return new RsData<>("200-1", "%d번 게시글이 수정되었습니다.".formatted(id));
+        return new RsData<>(
+                "200-1",
+                "%d번 게시글이 수정되었습니다.".formatted(id)
+        );
     }
 }

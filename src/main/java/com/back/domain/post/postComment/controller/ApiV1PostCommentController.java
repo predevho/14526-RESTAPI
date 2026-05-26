@@ -25,7 +25,7 @@ public class ApiV1PostCommentController {
     public List<PostCommentDto> getItems(
             @PathVariable long postId
     ) {
-        Post post = postService.getPost(postId);
+        Post post = postService.findById(postId);
 
         return post
                 .getComments()
@@ -40,7 +40,7 @@ public class ApiV1PostCommentController {
             @PathVariable long postId,
             @PathVariable long id
     ) {
-        Post post = postService.getPost(postId);
+        Post post = postService.findById(postId);
 
         PostComment postComment = post.findCommentById(id).get();
 
@@ -53,12 +53,11 @@ public class ApiV1PostCommentController {
             @PathVariable long postId,
             @PathVariable long id
     ) {
-        Post post = postService.getPost(postId);
+        Post post = postService.findById(postId);
 
         PostComment postComment = post.findCommentById(id).get();
 
         postService.deleteComment(post, postComment);
-
 
         return new RsData<>("200-1","%d번 댓글이 삭제되었습니다.".formatted(id));
     }
@@ -70,7 +69,7 @@ public class ApiV1PostCommentController {
             @PathVariable long id,
             @Valid @RequestBody PostCommentModifyReqBody reqBody
     ) {
-        Post post = postService.getPost(postId);
+        Post post = postService.findById(postId);
 
         PostComment postComment = post.findCommentById(id).get();
 
@@ -81,4 +80,5 @@ public class ApiV1PostCommentController {
                 "%d번 댓글이 수정되었습니다.".formatted(id)
         );
     }
+
 }
