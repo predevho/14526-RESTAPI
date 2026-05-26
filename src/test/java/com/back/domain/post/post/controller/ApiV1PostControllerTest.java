@@ -171,7 +171,7 @@ public class ApiV1PostControllerTest {
                 .andExpect(handler().methodName("getItems"))
                 .andExpect(jsonPath("$.length()").value(posts.size()));
 
-        for (int i =0; i < posts.size(); i++) {
+        for (int i = 0; i < posts.size(); i++) {
             Post post = posts.get(i);
 
             resultActions
@@ -260,6 +260,33 @@ public class ApiV1PostControllerTest {
                         content-NotBlank-must not be blank
                         content-Size-size must be between 2 and 2000
                         """.stripIndent().trim()));
+    }
+
+    //글쓰기 JSON 문법 에러 테스트
+    @Test
+    @DisplayName("글 쓰기 400 - JSON 문법 에러")
+    void t9() throws Exception {
+        //요청을 보냅니다.
+        ResultActions resultActions = mvc
+                .perform(
+                        post("/api/v1/posts")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("""
+                                        {
+                                            "title": "제목",
+                                            content": "내용"
+                                        }
+                                        """)
+                )
+                .andDo(print()); // 응답을 출력합니다.
+
+        // 400 BadRequest 상태코드 검증
+        resultActions
+                .andExpect(handler().handlerType(ApiV1PostController.class))
+                .andExpect(handler().methodName("write"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.resultCode").value("400-1"))
+                .andExpect(jsonPath("$.msg").value("요청 본문 형식이 올바르지 않습니다."));
     }
 
 }
