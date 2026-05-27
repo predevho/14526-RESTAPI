@@ -13,8 +13,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
-
 
 @RestController // @Controller + @ResponseBody
 @RequestMapping("/api/v1/posts")
@@ -23,7 +21,7 @@ public class ApiV1PostController {
     private final PostService postService;
 
     @Transactional(readOnly = true)
-    @GetMapping(produces = APPLICATION_JSON_VALUE)
+    @GetMapping
     public List<PostDto> getItems() {
         List<Post> items = postService.getList();
 
@@ -34,7 +32,7 @@ public class ApiV1PostController {
     }
 
     @Transactional(readOnly = true)
-    @GetMapping(value = "/{id}",produces = APPLICATION_JSON_VALUE)
+    @GetMapping("/{id}")
     public PostDto getItem(@PathVariable Long id) {
         Post item = postService.findById(id);
 
