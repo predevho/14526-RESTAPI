@@ -12,7 +12,7 @@ import static java.net.InetAddress.getLocalHost;
 import static org.springframework.http.MediaType.TEXT_HTML_VALUE;
 
 @RestController
-@Tag(name="HomeController",description = "홈 컨트롤러")
+@Tag(name = "HomeController", description = "홈 컨트롤러")
 public class HomeController {
 
     @SneakyThrows
@@ -29,5 +29,28 @@ public class HomeController {
                     <a href="/swagger-ui/index.html">API 문서로 이동</a>
                 </div>
                 """.formatted(localHost.getHostName(), localHost.getHostAddress());
+    }
+
+    @GetMapping(value = "/test/fetchPosts", produces = TEXT_HTML_VALUE)
+    public String testFetchPosts() {
+
+        return """
+                    <script>
+                    console.clear();
+                
+                    fetch("/api/v1/posts")
+                      .then(response => response.json())
+                      .then(data => {
+                        console.log(data);
+                        console.log(data[1].title);
+                      });
+                
+                      fetch("/api/v1/posts/1")
+                          .then(response => response.json())
+                          .then(data => {
+                            console.log(data);
+                          });
+                    </script>
+                """;
     }
 }
