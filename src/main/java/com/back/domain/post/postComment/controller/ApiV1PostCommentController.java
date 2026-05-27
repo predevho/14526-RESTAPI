@@ -7,6 +7,8 @@ import com.back.domain.post.postComment.dto.PostCommentDto;
 import com.back.domain.post.postComment.dto.PostCommentModifyReqBody;
 import com.back.domain.post.postComment.dto.PostCommentWriteReqBody;
 import com.back.domain.post.postComment.entity.PostComment;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,12 +17,14 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 
+@Tag(name = "ApiV1PostCommentController", description = "API 댓글 컨트롤러")
 @RequestMapping("/api/v1/posts/{postId}/comments")
 @RequiredArgsConstructor
 @RestController
 public class ApiV1PostCommentController {
     private final PostService postService;
 
+    @Operation(summary = "댓글 다건조회")
     @Transactional(readOnly = true)
     @GetMapping
     public List<PostCommentDto> getItems(
@@ -35,6 +39,7 @@ public class ApiV1PostCommentController {
                 .toList();
     }
 
+    @Operation(summary = "댓글 단건조회")
     @Transactional(readOnly = true)
     @GetMapping("/{id}")
     public PostCommentDto getItem(
@@ -48,6 +53,8 @@ public class ApiV1PostCommentController {
         return new PostCommentDto(postComment);
     }
 
+
+    @Operation(summary = "댓글 삭제")
     @Transactional
     @DeleteMapping("/{id}")
     public RsData<Void> delete(
@@ -63,6 +70,8 @@ public class ApiV1PostCommentController {
         return new RsData<>("200-1", "%d번 댓글이 삭제되었습니다.".formatted(id));
     }
 
+
+    @Operation(summary = "댓글 수정")
     @Transactional
     @PutMapping("/{id}")
     public RsData<Void> modify(
@@ -82,6 +91,7 @@ public class ApiV1PostCommentController {
         );
     }
 
+    @Operation(summary = "댓글 작성")
     @Transactional
     @PostMapping
     public RsData<PostCommentDto> write(
