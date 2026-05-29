@@ -31,8 +31,8 @@ public class BaseInitData {
         if (postService.count() > 0) return;
 
         Post post1 = postService.create("제목 1", "내용 1");
-        Post post2 = postService.create("제목 1", "내용 1");
-        Post post3 = postService.create("제목 1", "내용 1");
+        Post post2 = postService.create("제목 2", "내용 2");
+        Post post3 = postService.create("제목 3", "내용 3");
 
         post1.addComment("댓글 1-1");
         post1.addComment("댓글 1-2");
